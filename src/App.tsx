@@ -253,12 +253,12 @@ export default function App() {
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider transition ${
-                        item.liveUrl
+                        item.githubUrl
                           ? 'bg-[#FF4D2D] text-white'
                           : 'border border-[#DDDCD6] bg-white text-[#0D0E10] group-hover:border-[#0D0E10]'
                       }`}
                     >
-                      {item.liveUrl ? `[ ${item.metricBadge} ↗ ]` : item.metricBadge}
+                      {item.githubUrl ? `[ ${item.metricBadge} ↗ ]` : item.metricBadge}
                     </span>
                   </div>
 

@@ -36,12 +36,12 @@ export function CommandPalette({ open, onClose, onSelectWork, onCopyEmail }: Com
     return [
       ...workActions,
       {
-        id: 'live-acresignals',
-        label: 'Open AcreSignals Live App',
-        meta: 'Live',
-        keywords: 'acresignals vercel demo real estate',
+        id: 'repo-acresignals',
+        label: 'Open AcreSignals Repo on GitHub',
+        meta: 'GitHub',
+        keywords: 'acresignals code repo real estate python',
         external: true,
-        run: () => window.open('https://acre-signals.vercel.app', '_blank', 'noopener,noreferrer'),
+        run: () => window.open('https://github.com/AnmolMittal98/AcreSignals', '_blank', 'noopener,noreferrer'),
       },
       {
         id: 'copy-email',
@@ -139,7 +139,7 @@ export function CommandPalette({ open, onClose, onSelectWork, onCopyEmail }: Com
                   setQuery(e.target.value);
                   setSelectedIdx(0);
                 }}
-                placeholder="Jump to a system, live app, or contact..."
+                placeholder="Jump to a system, repo, or contact..."
                 aria-label="Filter commands"
                 className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
               />
