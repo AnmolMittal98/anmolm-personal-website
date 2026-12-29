@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-titanium: #F4F4F1;
+  --color-ink: #0D0E10;
+  --color-muted: #5A5C60;
+  --color-hairline: #DDDCD6;
+  --color-vermilion: #FF4D2D;
+  --color-obsidian: #0B0D10;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F4F1;
+    color: #0D0E10;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.monolith-wordmark {
+  font-family: var(--font-display);
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

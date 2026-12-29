@@ -1,24 +1,24 @@
-# Anmol Mittal — Personal Engineering Portfolio
+# Anmol Mittal — Personal Portfolio (2027)
 
-Static editorial portfolio focused on Forward Deployed Engineering (FDE), Platforms & Tooling, and Applied AI.
+Interactive portfolio built with **React 19, TypeScript, Tailwind CSS v4, Motion (Framer Motion), and Lucide**, deployed for `$0/month` via GitHub Actions to GitHub Pages.
 
 **Live:** [https://anmolmittal98.github.io/anmolm-personal-website/](https://anmolmittal98.github.io/anmolm-personal-website/)
 
-## Structure
+## Highlights
+- Kinetic Monolith titanium-light typography with live Boston `ET` clock and scroll-linked progress indicator
+- Interactive pointer-reactive liquid-chrome canvas
+- Oversized interactive Systems index with floating 3D spring-tilted dark-glass live micro-demo previews & slide-over detail sheets
+- Framer Motion `⌘K` command palette and compact expandable Experience & Education track record
 
-- `index.html` — Sticky split-rail editorial overview, verified impact strip, featured case studies, experience timeline, stack, archive, and colleague notes.
-- `work/fineprintlens.html` — Deep-dive case study on [FinePrintLens](https://fineprintlens.onrender.com/) (interactive 5-stage SVG architecture, failure journal, and 5-contract eval benchmark).
-- `work/acresignals.html` — Deep-dive case study on [AcreSignals](https://acre-signals.vercel.app) (daily GitHub Actions ingestion, Gemini JSON mode, scraper fallback, and PWA calculators).
-- `work/platforms-ai.html` — Production engineering case study on internal Claude AI agent workflows, Go/React/SQL release platforms, Cloudflare Turnstile security, and cloud data annotation.
-- `assets/css/` — Modular design tokens (`tokens.css`), typography/reset (`base.css`), mobile-first split-rail layout (`layout.css`), and components (`components.css`).
-- `assets/js/` — CSP-safe `theme-init.js` + zero-dependency `main.js` (scroll-spy, staggered reveal, `⌘K` command bar, interactive SVG nodes, copy email, theme toggle).
-
-## Local Preview
-
-Zero build step required — run any static server from the repository root:
+## Development
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000`. All links and assets use relative paths so the site deploys cleanly at `$0/month` on GitHub Pages (`/anmolm-personal-website/`), Vercel, or any custom domain.
+Build production bundle:
+
+```bash
+npm run build
+```
