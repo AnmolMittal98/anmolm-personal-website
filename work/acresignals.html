@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="site-root" content="..">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>AcreSignals Case Study — Anmol Mittal</title>
+  <meta name="description" content="Engineering case study of AcreSignals: an automated daily AI market-intelligence pipeline aggregating 11 RSS feeds and government circulars into a FastAPI + PostgreSQL mobile PWA with mortgage, yield, and stamp duty tools.">
+
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/theme-init.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to case study</a>
+  <div class="pointer-spotlight" aria-hidden="true"></div>
+
+  <header class="mobile-topbar">
+    <div class="mobile-topbar__inner">
+      <a href="../index.html#work" class="topbar-brand">
+        <span class="monogram-badge" aria-hidden="true">AM</span>
+        <span>← All Work</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Case study actions">
+        <a class="topbar-link" href="https://acre-signals.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+        <a class="topbar-link" href="https://github.com/AnmolMittal98/AcreSignals" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="topbar-tools">
+        <button type="button" class="icon-btn" data-open-cmd aria-label="Open quick navigation">⌘K</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+          <span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="case-shell">
+    <header class="case-hero">
+      <span class="section-kicker">Case Study 02 · Automated AI Data Pipeline &amp; PWA</span>
+      <h1>AcreSignals: Daily Real Estate Market Signals &amp; Decision Calculators</h1>
+      <p class="case-hero__lead">
+        Tracking local property policy shifts, expressway infrastructure, and municipal circulars across Delhi NCR normally means manually checking a dozen news portals and fragile government websites every morning. AcreSignals automates that entire workflow on daily GitHub Actions crons and pairs structured AI briefings with practical mortgage, rental yield, and stamp-duty calculators.
+      </p>
+
+      <div class="rail-cta-row">
+        <a href="https://acre-signals.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Open Live App ↗</a>
+        <a href="https://github.com/AnmolMittal98/AcreSignals" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">View Source on GitHub ↗</a>
+      </div>
+
+      <dl class="case-meta-grid">
+        <div class="case-meta-item">
+          <dt class="case-meta-label">Shipped</dt>
+          <dd class="case-meta-value">March 2026</dd>
+        </div>
+        <div class="case-meta-item">
+          <dt class="case-meta-label">Core Stack</dt>
+          <dd class="case-meta-value">Python · FastAPI · Gemini JSON · SQLAlchemy</dd>
+        </div>
+        <div class="case-meta-item">
+          <dt class="case-meta-label">Data Sources</dt>
+          <dd class="case-meta-value">11 RSS Feeds + 4 Municipal / RERA Portals</dd>
+        </div>
+        <div class="case-meta-item">
+          <dt class="case-meta-label">Operations</dt>
+          <dd class="case-meta-value">Unattended Daily GitHub Actions Cron · PWA</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="case-body-grid">
+      <aside class="case-toc" aria-label="On this page">
+        <span class="case-toc__title">On this page</span>
+        <a href="#problem" class="case-toc__link is-active" data-spy-link>1. Problem</a>
+        <a href="#architecture" class="case-toc__link" data-spy-link>2. Architecture</a>
+        <a href="#decisions" class="case-toc__link" data-spy-link>3. Key Tradeoffs</a>
+        <a href="#failures" class="case-toc__link" data-spy-link>4. Production Fixes</a>
+      </aside>
+
+      <main id="main-content" class="case-article">
+        <section id="problem" class="case-section">
+          <h2>1. The Problem</h2>
+          <p>
+            Regional real estate signals are split across two messy worlds: high-volume news feeds filled with national clickbait, and official municipal portals (Noida Authority, DDA, UP RERA, Haryana RERA) that frequently break SSL certificates, return relative PDF paths, or block deep links behind session firewalls.
+          </p>
+          <p>
+            Even once a buyer or investor finds a relevant signal, news alone is incomplete without quick math. AcreSignals unifies automated daily ingestion with instant financial tools (EMI/Mortgage, Gross Rental Yield, and region-aware Stamp Duty estimation) inside a fast, installable Progressive Web App.
+          </p>
+        </section>
+
+        <section id="architecture" class="case-section">
+          <h2>2. End-to-End Ingestion &amp; Serving Pipeline</h2>
+          <p>
+            Select any block below to inspect how AcreSignals filters noise, handles brittle portals, and serves structured signals without manual upkeep.
+          </p>
+
+          <div class="arch-card" data-arch-diagram>
+            <div class="arch-card__hint">
+              <span>Interactive 5-stage data &amp; AI pipeline</span>
+              <span>Click any block to inspect</span>
+            </div>
+
+            <div class="arch-svg-wrap">
+              <svg class="arch-svg" viewBox="0 0 820 132" role="group" aria-label="AcreSignals 5-stage data pipeline diagram">
+                <defs>
+                  <marker id="arrow-as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--border-strong)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+                <g stroke="var(--border-strong)" stroke-width="1.5" fill="none" marker-end="url(#arrow-as)">
+                  <line x1="146" y1="66" x2="171" y2="66"/>
+                  <line x1="310" y1="66" x2="335" y2="66"/>
+                  <line x1="474" y1="66" x2="499" y2="66"/>
+                  <line x1="638" y1="66" x2="663" y2="66"/>
+                </g>
+
+                <g class="arch-node is-selected" tabindex="0" role="button" aria-pressed="true" data-arch-node
+                   data-title="Stage 1 · Scheduled Ingestion (GitHub Actions Cron)"
+                   data-detail="Two dedicated GitHub Actions workflows (news_cron.yml at 23:30 UTC / 5:00 AM IST and circular_cron.yml) pull from 11 targeted real-estate RSS &amp; Google News feeds plus municipal notice portals with zero always-on worker servers.">
+                  <rect x="8" y="24" width="138" height="84" rx="8"/>
+                  <text x="77" y="54" text-anchor="middle" font-size="13" font-weight="600">Daily Cron</text>
+                  <text x="77" y="75" text-anchor="middle" font-size="10.5" class="node-sub">11 RSS + Portals</text>
+                  <text x="77" y="92" text-anchor="middle" font-size="10.5" class="node-sub">23:30 UTC daily</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" aria-pressed="false" data-arch-node
+                   data-title="Stage 2 · Zero-Cost Python Pre-Filter (news_fetcher.py)"
+                   data-detail="Before spending a single LLM token, is_relevant_for_ncr() filters incoming feed items against hyper-local corridors, expressways, and regulatory bodies (Dwarka Expressway, Jewar, YEIDA, DDA, HRERA, UP RERA) to discard off-region noise.">
+                  <rect x="174" y="24" width="136" height="84" rx="8"/>
+                  <text x="242" y="54" text-anchor="middle" font-size="13" font-weight="600">Pre-Filter</text>
+                  <text x="242" y="75" text-anchor="middle" font-size="10.5" class="node-sub">Python Keywords</text>
+                  <text x="242" y="92" text-anchor="middle" font-size="10.5" class="node-sub">$0 Token Filter</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" aria-pressed="false" data-arch-node
+                   data-title="Stage 3 · Gemini Native JSON &amp; Circular Scraper"
+                   data-detail="Batches filtered articles into Gemini (response_mime_type='application/json') enforcing headline, hyper-local location, category, Positive/Negative/Neutral impact, and 2-sentence analytical summaries. Separately, circular_fetcher.py scrapes municipal tables and repairs relative PDF links.">
+                  <rect x="338" y="24" width="136" height="84" rx="8"/>
+                  <text x="406" y="54" text-anchor="middle" font-size="13" font-weight="600">AI + Scraper</text>
+                  <text x="406" y="75" text-anchor="middle" font-size="10.5" class="node-sub">Gemini JSON Mode</text>
+                  <text x="406" y="92" text-anchor="middle" font-size="10.5" class="node-sub">Fallback Portals</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" aria-pressed="false" data-arch-node
+                   data-title="Stage 4 · Storage &amp; FastAPI Service (database.py + main.py)"
+                   data-detail="Normalizes postgres:// URLs for SQLAlchemy, deduplicates via unique unbounded Text source URLs across MarketSignal and GovernmentCircular tables, and exposes /api/signals and /api/circulars alongside static frontend serving.">
+                  <rect x="502" y="24" width="136" height="84" rx="8"/>
+                  <text x="570" y="54" text-anchor="middle" font-size="13" font-weight="600">FastAPI + DB</text>
+                  <text x="570" y="75" text-anchor="middle" font-size="10.5" class="node-sub">SQLite / Postgres</text>
+                  <text x="570" y="92" text-anchor="middle" font-size="10.5" class="node-sub">Unique Text URLs</text>
+                </g>
+
+                <g class="arch-node" tabindex="0" role="button" aria-pressed="false" data-arch-node
+                   data-title="Stage 5 · Editorial PWA &amp; Financial Calculators (frontend/)"
+                   data-detail="Installable Progressive Web App (manifest.json + sw.js) styled in broadsheet typography (Newsreader + Inter) with live sentiment feeds, official circular cards, and interactive Mortgage/EMI, Gross Rental Yield, and Stamp Duty calculators.">
+                  <rect x="666" y="24" width="146" height="84" rx="8"/>
+                  <text x="739" y="54" text-anchor="middle" font-size="13" font-weight="600">Mobile PWA</text>
+                  <text x="739" y="75" text-anchor="middle" font-size="10.5" class="node-sub">Signals + Circulars</text>
+                  <text x="739" y="92" text-anchor="middle" font-size="10.5" class="node-sub">EMI · Yield · Duty</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="arch-detail-panel" aria-live="polite">
+              <span class="arch-detail-panel__title" data-arch-title>Stage 1 · Scheduled Ingestion (GitHub Actions Cron)</span>
+              <p class="arch-detail-panel__body" data-arch-body>Two dedicated GitHub Actions workflows run daily without always-on worker servers.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="decisions" class="case-section">
+          <h2>3. Key Engineering Decisions &amp; Tradeoffs</h2>
+          <div class="decision-grid">
+            <div class="decision-card">
+              <h3>Deterministic Pre-Filtering Before LLM Calls</h3>
+              <p>
+                Sending raw RSS firehoses straight to an LLM wastes tokens and increases irrelevant classifications. A lightweight Python keyword filter strips out non-target regions before batching, cutting API volume while keeping full recall on NCR corridors.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>Native JSON Mode for Predictable Downstream Parsing</h3>
+              <p>
+                Early markdown-wrapped JSON responses broke scheduled cron runs unpredictably. Enforcing <code>response_mime_type="application/json"</code> with an explicit batch-ID schema made unattended nightly inserts reliable.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>Graceful Fallback for Fragile Government Portals</h3>
+              <p>
+                Municipal websites routinely time out, present self-signed SSL certs, or block hotlinked notice PDFs. <code>circular_fetcher.py</code> repairs relative links when scraping succeeds and falls back cleanly to verified root portal links (DDA, UP RERA, Haryana RERA, Noida Authority) when firewalls block automated hits.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>Pairing News with Actionable Calculators</h3>
+              <p>
+                Passive news feeds rarely drive repeat visits. Embedding instant client-side calculators (Mortgage &amp; EMI Analyst, Gross Rental Yield, and region/buyer-aware Stamp Duty Estimator) turns market updates into a practical decision workspace.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="failures" class="case-section">
+          <h2>4. Real Edge Cases Caught &amp; Fixed</h2>
+          <div class="journal-list">
+            <details class="journal-item" open>
+              <summary>
+                <span class="journal-summary-left">
+                  <span class="journal-tag">DB Schema</span>
+                  <span>Google News redirect URLs overflowing VARCHAR(500)</span>
+                </span>
+                <svg class="journal-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </summary>
+              <div class="journal-body">
+                <div class="journal-col">
+                  <div class="journal-col-label">What Broke</div>
+                  <p>Encoded Google News RSS links frequently exceeded 500 characters, causing PostgreSQL insert failures during nightly runs and breaking deduplication checks.</p>
+                </div>
+                <div class="journal-col">
+                  <div class="journal-col-label">Fix</div>
+                  <p>Migrated both <code>MarketSignal.source_url</code> and <code>GovernmentCircular.url</code> in <code>database.py</code> to unbounded <code>Text</code> unique columns and added automatic <code>postgres://</code> → <code>postgresql://</code> connection normalization.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="journal-item">
+              <summary>
+                <span class="journal-summary-left">
+                  <span class="journal-tag">Scraper Resilience</span>
+                  <span>Broken relative notice links &amp; anti-hotlinking session blocks</span>
+                </span>
+                <svg class="journal-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </summary>
+              <div class="journal-body">
+                <div class="journal-col">
+                  <div class="journal-col-label">What Broke</div>
+                  <p>Municipal HTML tables returned relative paths and timed out or blocked deep links when fetched from cloud CI runners.</p>
+                </div>
+                <div class="journal-col">
+                  <div class="journal-col-label">Fix</div>
+                  <p>Added path normalization for relative links, 10-second timeouts, explicit date-format parsing fallback, and a verified root-domain fallback table so the Circulars tab never renders empty.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <nav class="case-next" aria-label="Next case study">
+          <div>
+            <div class="case-next__label">Next Case Study</div>
+            <div class="case-next__title">Internal AI Workflows, Release Platforms &amp; Data-Ops</div>
+          </div>
+          <a href="./platforms-ai.html" class="btn btn--primary">Read Case Study 03 →</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

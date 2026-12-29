@@ -1,48 +1,24 @@
-#Credits to the person below: @codewithsadee
------------------------------
+# Anmol Mittal — Personal Engineering Portfolio
 
+Static editorial portfolio focused on Forward Deployed Engineering (FDE), Platforms & Tooling, and Applied AI.
 
-# vCard - Personal portfolio
+**Live:** [https://anmolmittal98.github.io/anmolm-personal-website/](https://anmolmittal98.github.io/anmolm-personal-website/)
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+## Structure
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+- `index.html` — Sticky split-rail editorial overview, verified impact strip, featured case studies, experience timeline, stack, archive, and colleague notes.
+- `work/fineprintlens.html` — Deep-dive case study on [FinePrintLens](https://fineprintlens.onrender.com/) (interactive 5-stage SVG architecture, failure journal, and 5-contract eval benchmark).
+- `work/acresignals.html` — Deep-dive case study on [AcreSignals](https://acre-signals.vercel.app) (daily GitHub Actions ingestion, Gemini JSON mode, scraper fallback, and PWA calculators).
+- `work/platforms-ai.html` — Production engineering case study on internal Claude AI agent workflows, Go/React/SQL release platforms, Cloudflare Turnstile security, and cloud data annotation.
+- `assets/css/` — Modular design tokens (`tokens.css`), typography/reset (`base.css`), mobile-first split-rail layout (`layout.css`), and components (`components.css`).
+- `assets/js/` — CSP-safe `theme-init.js` + zero-dependency `main.js` (scroll-spy, staggered reveal, `⌘K` command bar, interactive SVG nodes, copy email, theme toggle).
 
-## Demo
+## Local Preview
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
-
-## Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
-
-## Installing vCard
-
-To install **vCard**, follow these steps:
-
-Linux and macOS:
+Zero build step required — run any static server from the repository root:
 
 ```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
+python3 -m http.server 8000
 ```
 
-Windows:
-
-```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
-
-## Contact
-
-If you want to contact me you can reach me at [Twitter](https://www.twitter.com/codewithsadee).
-
-## License
-
-MIT
+Then open `http://localhost:8000`. All links and assets use relative paths so the site deploys cleanly at `$0/month` on GitHub Pages (`/anmolm-personal-website/`), Vercel, or any custom domain.
