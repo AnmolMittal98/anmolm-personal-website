@@ -21,70 +21,75 @@ export function ProjectDrawer({ item, onClose }: ProjectDrawerProps) {
   return (
     <AnimatePresence>
       {item && (
-        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={item.title}>
+        <div
+          className="fixed inset-0 z-50 flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.title}
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#0D0E10]/45 backdrop-blur-xs"
+            className="absolute inset-0 bg-slate-900/35 backdrop-blur-[2px]"
           />
 
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto border-l border-[#DDDCD6] bg-[#F4F4F1] p-6 shadow-2xl sm:p-8"
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto border-l border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
           >
             <div className="space-y-6">
-              <div className="flex items-center justify-between border-b border-[#DDDCD6] pb-4">
-                <span className="font-mono text-xs tracking-widest text-[#5A5C60]">
-                  {item.num} / {item.tag} · {item.year}
+              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+                <span className="font-mono text-xs text-slate-500">
+                  {item.category} · {item.year}
                 </span>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close project details"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DDDCD6] bg-white text-[#0D0E10] transition hover:border-[#0D0E10]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-slate-400 hover:text-slate-900"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="space-y-3">
-                <span className="inline-block rounded-full bg-[#FF4D2D] px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-white">
-                  {item.metricBadge}
+                <span className="inline-block rounded-md bg-blue-50 px-2.5 py-1 font-mono text-xs font-medium text-blue-800">
+                  {item.impact}
                 </span>
-                <h2 className="font-display text-3xl font-bold tracking-tight text-[#0D0E10]">
+                <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
                   {item.title}
                 </h2>
-                <p className="text-[15px] leading-relaxed text-[#383A3E]">{item.summary}</p>
+                <p className="text-sm leading-relaxed text-slate-600">{item.summary}</p>
               </div>
 
-              <div className="space-y-2.5 border-t border-[#DDDCD6] pt-5">
-                <div className="font-mono text-[11px] uppercase tracking-widest text-[#5A5C60]">
-                  Key Engineering Proof
-                </div>
-                <ul className="space-y-2">
+              <div className="space-y-3 border-t border-slate-200 pt-5">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Engineering Highlights
+                </h3>
+                <ul className="space-y-2.5">
                   {item.highlights.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#0D0E10]">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF4D2D]" />
+                    <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" />
                       <span>{point}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-2.5 border-t border-[#DDDCD6] pt-5">
-                <div className="font-mono text-[11px] uppercase tracking-widest text-[#5A5C60]">
-                  Stack
-                </div>
+              <div className="space-y-3 border-t border-slate-200 pt-5">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Technologies
+                </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {item.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#DDDCD6] bg-white px-2.5 py-1 font-mono text-xs text-[#0D0E10]"
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-700"
                     >
                       {tech}
                     </span>
@@ -93,32 +98,21 @@ export function ProjectDrawer({ item, onClose }: ProjectDrawerProps) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#DDDCD6] pt-5">
-              {item.liveUrl && (
-                <a
-                  href={item.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0E10] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#FF4D2D]"
-                >
-                  <span>Open Live App</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              )}
-              {item.githubUrl && (
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-5">
+              {item.githubUrl ? (
                 <a
                   href={item.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0D0E10]/20 bg-white px-4 py-2.5 text-sm font-medium text-[#0D0E10] transition hover:border-[#0D0E10]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
                 >
                   <Github className="h-4 w-4" />
-                  <span>Source Code</span>
+                  <span>View Repository</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
-              )}
-              {!item.liveUrl && !item.githubUrl && (
-                <span className="font-mono text-xs text-[#5A5C60]">
-                  Production proprietary system · architecture &amp; outcomes verified
+              ) : (
+                <span className="text-xs text-slate-500">
+                  Proprietary production system — architecture and outcomes verified in production.
                 </span>
               )}
             </div>
