@@ -29,12 +29,12 @@ export interface SkillGroup {
 
 export const PROFILE = {
   name: 'Anmol Mittal',
-  headline: 'Release Engineer & Full-Stack Software Engineer at MathWorks',
+  headline: 'Release Engineer at MathWorks',
   availability:
-    'Open to Release Engineering, Software Engineering, and Applied AI / FDE roles',
+    'Open to Release Engineering, Software Engineering, and Applied AI / Forward Deployed Engineering roles',
   location: 'Greater Boston, MA',
   summary:
-    'I build reliable release operations platforms, high-traffic web infrastructure, and production AI workflow agents. Over the past four years across MathWorks and full-stack engineering teams, my focus has been turning manual operational bottlenecks into fast, maintainable Go, Python, and React systems.',
+    'Release Engineer maintaining core MATLAB and Simulink release pipelines across Windows, Linux, and macOS. Alongside production release infrastructure, I architect full-stack Go, React, and SQL operations platforms, high-traffic web security controls, and generative AI agent workflows that eliminate repetitive operational toil.',
   email: 'anmolmit@alumni.usc.edu',
   github: 'https://github.com/AnmolMittal98',
   linkedin: 'https://www.linkedin.com/in/anmolmittal98/',
@@ -43,18 +43,21 @@ export const PROFILE = {
 export const IMPACT_HIGHLIGHTS = [
   {
     value: '30–40%',
-    title: 'Manual Release Toil Cut',
-    detail: 'Custom Claude AI skills, agents, and plugins embedded in daily MathWorks release workflows.',
+    title: 'Manual Release Toil Reduced',
+    detail:
+      'Engineered custom generative AI agents, reusable skills, and workflow plugins for code generation, documentation sync, and pipeline automation.',
   },
   {
     value: '95%',
-    title: 'Automated Bot Traffic Blocked',
-    detail: 'Cloudflare Turnstile edge security rolled out across global MathWorks File Exchange endpoints.',
+    title: 'Malicious Bot Traffic Eliminated',
+    detail:
+      'Hardened MathWorks.com File Exchange against DDoS and automated abuse using Cloudflare Turnstile, Ruby on Rails, and Docker.',
   },
   {
     value: '80%',
-    title: 'Annotation Labor Automated',
-    detail: 'Cloud data-annotation and algorithmic QC platform built for distributed Indeed.com teams.',
+    title: 'Manual QC & Auditing Accelerated',
+    detail:
+      'Automated cloud data-annotation QC for distributed Indeed.com teams and accelerated MathWorks Product Groups auditing via Spring Boot and Redis.',
   },
 ] as const;
 
@@ -64,15 +67,15 @@ export const ROLES: RoleItem[] = [
     period: 'Nov 2024 – Present',
     location: 'Natick, MA',
     company: 'MathWorks',
-    role: 'Release Engineer — Platforms, Tooling & Applied AI',
-    impact: '30–40% faster release workflows',
+    role: 'Release Engineer',
+    impact: '30–40% operational toil cut',
     bullets: [
-      'Engineered a centralized release operations platform in Go, React, and SQL with application-level caching to eliminate redundant API calls and improve stability during critical code freezes.',
-      'Built a unified developer productivity dashboard aggregating tasks across authenticated internal services into a single operational view.',
-      'Integrated Claude AI into daily engineering workflows via custom skills, agents, and plugins for code generation, documentation sync, and pipeline automation—cutting repetitive manual effort by 30–40%.',
-      'Managed release lifecycles for multi-platform product clusters across Windows, Linux, and macOS, coordinating global engineering handoffs.',
+      'Maintain and orchestrate core release pipelines for MATLAB and Simulink product clusters across Windows, Linux, and macOS, coordinating global engineering handoffs through high-stakes code freezes.',
+      'Architected a centralized release operations platform in Go, React, and SQL with application-level caching, replacing manual tracking and eliminating redundant upstream API calls during peak freeze windows.',
+      'Engineered a unified developer productivity dashboard consolidating multi-service authenticated workflows into a single operational control plane.',
+      'Developed production generative AI workflows—packaging team conventions into modular agent skills and plugins for code generation, documentation synchronization, and pipeline triage—reducing repetitive manual effort by 30–40%.',
     ],
-    stack: ['Go', 'React', 'SQL', 'Claude AI', 'CI/CD', 'Bash'],
+    stack: ['Go', 'React', 'SQL', 'Generative AI Agents', 'CI/CD', 'Bash'],
   },
   {
     id: 'mw-swe',
@@ -80,11 +83,11 @@ export const ROLES: RoleItem[] = [
     location: 'Natick, MA',
     company: 'MathWorks',
     role: 'Software Engineer (EDG)',
-    impact: '95% bot reduction · 100k+ daily users',
+    impact: '95% bot traffic blocked · 100k+ daily users',
     bullets: [
-      'Integrated Cloudflare Turnstile across MathWorks.com File Exchange using Ruby on Rails, Docker, and RSpec, preventing DDoS spikes and blocking 95% of automated malicious traffic.',
-      'Optimized content management and architected bidirectional thread branching on MATLAB Answers (100k+ daily users), cutting page load times by 40%.',
-      'Led a Java Spring Boot and React initiative for Product Groups CRUD workflows with persistent audit logging and Redis caching, boosting data-auditing speed by 80%.',
+      'Hardened MathWorks.com File Exchange with Cloudflare Turnstile using Ruby on Rails, Docker, and RSpec, mitigating DDoS pressure and reducing malicious automated traffic by 95%.',
+      'Spearheaded content-management optimization and bidirectional thread branching on MATLAB Answers (100k+ daily users), cutting page load times by 40% while improving content readability.',
+      'Led a Java Spring Boot and React initiative for Product Groups CRUD operations backed by persistent audit logging and Redis caching, increasing data-auditing throughput by 80%.',
     ],
     stack: ['Ruby on Rails', 'Java Spring Boot', 'React', 'Docker', 'Redis', 'Cloudflare Turnstile'],
   },
@@ -94,11 +97,11 @@ export const ROLES: RoleItem[] = [
     location: 'Gurugram, India',
     company: 'AppDesk Services (Client: Indeed.com)',
     role: 'Software Development Engineer',
-    impact: '80% manual labor reduction',
+    impact: '80% annotation labor cut',
     bullets: [
-      'Developed a cloud-based data-annotation and automated quality-control platform using Spring Boot, React, TypeScript, and AWS (S3, Elastic Beanstalk, RDS), cutting manual annotation labor by 80%.',
-      'Collaborated across distributed US and China scrum teams to deliver RESTful microservices, Liquibase SQL migrations, and CI/CD pipelines.',
-      'Built a companion Dart and Flutter site-management mobile application lifting operational productivity by 30%.',
+      'Built a cloud-based data-annotation and algorithmic quality-control platform using Java Spring Boot, React, TypeScript, and AWS (S3, Elastic Beanstalk, RDS), cutting manual annotation effort by 80%.',
+      'Delivered scalable RESTful microservices, Liquibase SQL schema migrations, and CI/CD pipelines across distributed US and China engineering teams.',
+      'Shipped a cross-platform Dart and Flutter site-management mobile application that increased field operational productivity by 30%.',
     ],
     stack: ['Java', 'Spring Boot', 'React', 'TypeScript', 'AWS', 'SQL', 'Flutter'],
   },
@@ -107,86 +110,103 @@ export const ROLES: RoleItem[] = [
 export const WORK_ITEMS: WorkItem[] = [
   {
     id: 'release-ops',
-    title: 'Release Operations Hub & Edge Security',
-    category: 'Production Platform · MathWorks',
-    year: '2023 – Present',
-    impact: '95% bot traffic blocked · 40% faster loads',
+    title: 'MATLAB & Simulink Release Operations Platform',
+    category: 'Release Infrastructure · MathWorks',
+    year: '2024 – Present',
+    impact: 'Multi-platform release reliability',
     oneLiner:
-      'Centralized Go/React release hub, multi-service auth dashboard, and global Cloudflare Turnstile bot defense.',
+      'Centralized Go, React, and SQL control plane replacing manual release tracking across Windows, Linux, and macOS build clusters.',
     summary:
-      'Replaced fragmented pipeline tracking with a centralized Go, React, and SQL operations platform featuring application-level caching during code freezes, unified multi-service developer views, and Cloudflare Turnstile edge protection across high-traffic MathWorks endpoints.',
+      'Designed and deployed an internal release operations platform to replace fragmented manual pipeline tracking for MATLAB and Simulink clusters. Introduced application-level caching to shield upstream services during critical code freezes and unified multi-service authentication into one developer dashboard.',
     highlights: [
-      'Reduced redundant API calls and stabilized release tracking during critical code freezes via app-level caching',
-      'Blocked 95% of automated malicious traffic across File Exchange using Cloudflare Turnstile, Rails, and Docker',
-      'Cut load times by 40% on MATLAB Answers (100k+ daily users) and accelerated Product Groups auditing by 80%',
+      'Consolidated status and task tracking across multiple authenticated internal engineering tools into a single operational view',
+      'Implemented application-level caching to eliminate redundant API traffic and improve stability during code freezes',
+      'Coordinated global release handoffs across Windows, Linux, and macOS build environments',
     ],
-    stack: ['Go', 'React', 'SQL', 'Ruby on Rails', 'Java Spring Boot', 'Redis', 'Cloudflare Turnstile'],
+    stack: ['Go', 'React', 'SQL', 'CI/CD', 'Multi-Service Auth', 'Caching'],
   },
   {
-    id: 'claude-agents',
-    title: 'Applied AI Release Agents & Custom Skills',
-    category: 'Agentic Engineering · MathWorks',
+    id: 'agentic-workflows',
+    title: 'Agentic AI Workflows for Release Engineering',
+    category: 'Applied Generative AI · MathWorks',
     year: '2024 – Present',
     impact: '30–40% reduction in manual toil',
     oneLiner:
-      'Reusable Claude AI skills, agents, and plugins integrated directly into cross-platform release pipelines.',
+      'Modular LLM agents, reusable skills, and workflow plugins automating code generation, documentation sync, and pipeline triage.',
     summary:
-      'Embedded Claude AI into day-to-day release engineering by packaging team conventions into structured skills, agents, and plugins for code generation, documentation synchronization, and pipeline triage across Windows, Linux, and macOS build clusters.',
+      'Integrated generative AI directly into daily release engineering lifecycles by codifying team runbooks and conventions into versioned agent skills and plugins—moving beyond ad-hoc prompting into repeatable, team-wide operational automation.',
     highlights: [
-      'Cut manual engineering and documentation effort by 30–40% across recurring release cycles',
-      'Designed modular, versioned skills and plugins built for team-wide reliability rather than ad-hoc prompts',
-      'Streamlined global release handoffs and cross-platform cluster triage',
+      'Reduced repetitive manual engineering and documentation overhead by 30–40% across release cycles',
+      'Packaged operational runbooks into reusable custom skills and plugins for consistent daily adoption',
+      'Automated cross-repository documentation synchronization and routine pipeline diagnostics',
     ],
-    stack: ['Claude AI', 'Custom Skills', 'AI Agents', 'Plugins', 'CI/CD', 'Python'],
+    stack: ['Generative AI', 'Agentic Workflows', 'Custom Skills & Plugins', 'Python', 'CI/CD'],
+  },
+  {
+    id: 'edge-security-scale',
+    title: 'Edge Bot Defense & High-Traffic Web Optimization',
+    category: 'Full-Stack & Security · MathWorks',
+    year: '2023 – 2024',
+    impact: '95% bot reduction · 40% faster loads',
+    oneLiner:
+      'Production security and performance engineering across File Exchange and MATLAB Answers (100k+ daily users).',
+    summary:
+      'Led full-stack security, performance, and compliance initiatives across MathWorks customer-facing platforms—blocking automated abuse at the edge, optimizing high-traffic community pages, and accelerating internal product-group auditing.',
+    highlights: [
+      'Integrated Cloudflare Turnstile in Ruby on Rails and Docker, cutting malicious automated traffic on File Exchange by 95%',
+      'Cut load times by 40% on MATLAB Answers (100k+ daily users) and architected bidirectional thread branching',
+      'Delivered Java Spring Boot + React Product Groups CRUD with Redis caching and audit logs, accelerating data auditing by 80%',
+    ],
+    stack: ['Ruby on Rails', 'Java Spring Boot', 'React', 'Redis', 'Docker', 'Cloudflare Turnstile'],
   },
   {
     id: 'acresignals',
-    title: 'AcreSignals — AI Market Intelligence Pipeline',
+    title: 'AcreSignals — Structured LLM Market Intelligence',
     category: 'Open Source · Applied AI',
     year: '2026',
-    impact: 'Zero-token pre-filtering · Automated daily runs',
+    impact: 'Zero-token pre-filtering · Automated daily ETL',
     oneLiner:
-      'Daily GitHub Actions pipeline ingesting 15 real-estate feeds and municipal portals into structured Gemini JSON and a mobile PWA.',
+      'Automated daily ingestion pipeline turning 15 real-estate feeds and municipal portals into validated JSON signals and a mobile PWA.',
     summary:
-      'Automated daily ingestion pipeline that scrapes 11 RSS feeds and 4 municipal RERA portals, pre-filters signals locally in Python at $0 token cost, extracts structured JSON via Gemini, and serves a PostgreSQL-backed FastAPI mobile PWA with EMI, rental yield, and stamp-duty calculators.',
+      'Built an end-to-end applied AI pipeline on GitHub Actions that scrapes 11 RSS feeds and 4 municipal RERA portals, applies deterministic Python pre-filtering at $0 token cost, extracts schema-validated JSON via LLM APIs, and serves a PostgreSQL-backed FastAPI progressive web app.',
     highlights: [
-      'Zero-cost Python keyword pre-filter eliminates irrelevant articles before any LLM API call',
-      'Resilient municipal notice scraper with root-portal fallback handling',
-      'FastAPI + SQLAlchemy (PostgreSQL) backend powering an installable mobile PWA',
+      'Deterministic Python keyword pre-filtering eliminates noise before invoking any LLM API, minimizing token spend',
+      'Engineered resilient municipal portal scrapers with root-portal fallback handling',
+      'Built a FastAPI + SQLAlchemy (PostgreSQL) backend powering an installable mobile PWA with financial calculators',
     ],
-    stack: ['Python', 'FastAPI', 'Gemini API', 'PostgreSQL', 'GitHub Actions', 'PWA'],
+    stack: ['Python', 'FastAPI', 'Structured LLM Outputs', 'PostgreSQL', 'GitHub Actions', 'PWA'],
     githubUrl: 'https://github.com/AnmolMittal98/AcreSignals',
   },
   {
     id: 'data-ops',
-    title: 'Cloud Data-Ops & Automated QC Platform',
-    category: 'Full-Stack · Indeed.com Engagement',
+    title: 'Cloud Data-Annotation & Automated QC Platform',
+    category: 'Distributed Full-Stack · Indeed.com',
     year: '2020 – 2021',
     impact: '80% labor cut · +30% field productivity',
     oneLiner:
-      'Cloud data-annotation microservices, algorithmic reviewer QC, and a companion Flutter site-management app.',
+      'AWS microservices platform for cloud data annotation and algorithmic QC, paired with a Flutter field-operations app.',
     summary:
-      'Built full-stack annotation and algorithmic quality-control tooling with distributed US and China engineering teams, deployed on AWS with Spring Boot, React, TypeScript, and SQL/Liquibase, alongside a Flutter mobile app for site operations.',
+      'Engineered full-stack cloud annotation and quality-control workflows across distributed US and China scrum teams using Spring Boot, React, TypeScript, and AWS, alongside a Flutter mobile app for site operations.',
     highlights: [
-      'Cut manual data-annotation labor by 80% through workflow automation and algorithmic QC checks',
-      'Shipped production Spring Boot REST APIs and React/TypeScript interfaces on AWS Elastic Beanstalk, S3, and RDS',
-      'Delivered a Flutter/Dart mobile app lifting field operational productivity by 30%',
+      'Automated reviewer quality-control workflows, reducing manual data-annotation labor by 80%',
+      'Deployed Java Spring Boot REST APIs and React/TypeScript UIs on AWS S3, Elastic Beanstalk, and RDS with Liquibase migrations',
+      'Developed a Dart/Flutter site-management mobile app improving operational efficiency by 30%',
     ],
     stack: ['Java', 'Spring Boot', 'React', 'TypeScript', 'AWS', 'SQL', 'Flutter'],
   },
   {
-    id: 'rag-bot',
-    title: 'Enterprise Knowledge & Meeting Synthesis Assistant',
-    category: 'Applied AI · RAG & MLOps',
+    id: 'rag-assistant',
+    title: 'Enterprise RAG & Knowledge Synthesis Pipeline',
+    category: 'Applied AI · Retrieval Systems',
     year: '2025',
-    impact: 'Automated document lookup & synthesis',
+    impact: 'Automated meeting & doc synthesis',
     oneLiner:
-      'Retrieval-augmented generation assistant automating meeting-minute synthesis and internal knowledge search.',
+      'Retrieval-augmented generation pipeline indexing internal technical documentation and automating meeting synthesis across cloud infrastructure.',
     summary:
-      'Designed and deployed a RAG pipeline combining vector-indexed document retrieval with structured synthesis for recurring meeting notes and internal engineering documentation across AWS and GCP.',
+      'Architected a retrieval-augmented generation (RAG) assistant combining vector search over internal documentation with structured synthesis workflows for recurring engineering meetings across AWS and GCP.',
     highlights: [
-      'Vector-indexed internal knowledge retrieval returning structured action items and source references',
-      'End-to-end MLOps pipeline engineered for low-latency internal queries',
+      'Implemented vector-indexed retrieval returning grounded answers and structured action items from internal docs',
+      'Engineered repeatable cloud MLOps deployment patterns across AWS and GCP',
     ],
     stack: ['Python', 'RAG', 'Vector Databases', 'AWS', 'GCP'],
   },
@@ -199,15 +219,29 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     label: 'Release & Infrastructure',
-    items: ['CI/CD Pipelines', 'Docker', 'AWS', 'GCP', 'GitHub Actions', 'Cloudflare Turnstile', 'Linux / macOS / Windows'],
+    items: [
+      'CI/CD Pipelines',
+      'Multi-Platform Release Ops (Win / Linux / macOS)',
+      'Docker',
+      'AWS',
+      'GCP',
+      'GitHub Actions',
+      'Cloudflare Turnstile',
+    ],
   },
   {
-    label: 'Web & Data Systems',
+    label: 'Full-Stack & Data',
     items: ['React', 'FastAPI', 'Spring Boot', 'Ruby on Rails', 'Node.js', 'PostgreSQL', 'MySQL', 'Redis'],
   },
   {
-    label: 'Applied AI & Tooling',
-    items: ['Claude AI Skills & Agents', 'Gemini Structured Outputs', 'RAG & Vector Search', 'Prompt & Eval Guardrails', 'Developer Tooling'],
+    label: 'Generative & Applied AI',
+    items: [
+      'Agentic Workflows & Custom Skills',
+      'Multi-Model LLM Engineering (Claude, Gemini, OpenAI Codex)',
+      'Structured Outputs & Eval Guardrails',
+      'RAG & Vector Search',
+      'Developer Productivity Tooling',
+    ],
   },
 ];
 
