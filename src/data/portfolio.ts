@@ -34,7 +34,7 @@ export const PROFILE = {
     'Open to Release Engineering, Software Engineering, and Applied AI / Forward Deployed Engineering roles',
   location: 'Greater Boston, MA',
   summary:
-    'Release Engineer maintaining core MATLAB and Simulink release pipelines across Windows, Linux, and macOS. Alongside production release infrastructure, I architect full-stack Go, React, and SQL operations platforms, high-traffic web security controls, and generative AI agent workflows that eliminate repetitive operational toil.',
+    'Release Engineer maintaining core MATLAB and Simulink release pipelines across Windows, Linux, and macOS while building operational AI systems for daily engineering workflows. I architect custom LLM agents, reusable skills, and workflow plugins alongside full-stack Go, React, and SQL release platforms, cutting repetitive operational toil by 30–40%.',
   email: 'anmolmit@alumni.usc.edu',
   github: 'https://github.com/AnmolMittal98',
   linkedin: 'https://www.linkedin.com/in/anmolmittal98/',
@@ -43,9 +43,9 @@ export const PROFILE = {
 export const IMPACT_HIGHLIGHTS = [
   {
     value: '30–40%',
-    title: 'Manual Release Toil Reduced',
+    title: 'Operational AI Toil Reduction',
     detail:
-      'Engineered custom generative AI agents, reusable skills, and workflow plugins for code generation, documentation sync, and pipeline automation.',
+      'Integrated generative AI into daily engineering workflows via custom agents, reusable skills, and plugins for code generation, documentation sync, and pipeline automation.',
   },
   {
     value: '95%',
@@ -68,14 +68,14 @@ export const ROLES: RoleItem[] = [
     location: 'Natick, MA',
     company: 'MathWorks',
     role: 'Release Engineer',
-    impact: '30–40% operational toil cut',
+    impact: '30–40% operational toil cut via AI',
     bullets: [
-      'Maintain and orchestrate core release pipelines for MATLAB and Simulink product clusters across Windows, Linux, and macOS, coordinating global engineering handoffs through high-stakes code freezes.',
-      'Architected a centralized release operations platform in Go, React, and SQL with application-level caching, replacing manual tracking and eliminating redundant upstream API calls during peak freeze windows.',
-      'Engineered a unified developer productivity dashboard consolidating multi-service authenticated workflows into a single operational control plane.',
-      'Developed production generative AI workflows—packaging team conventions into modular agent skills and plugins for code generation, documentation synchronization, and pipeline triage—reducing repetitive manual effort by 30–40%.',
+      'Integrated generative AI directly into daily engineering and release workflows by authoring custom skills, autonomous agents, and plugins for code generation, documentation synchronization, and pipeline automation, reducing repetitive manual effort by 30–40% and improving release efficiency.',
+      'Maintain and orchestrate core release pipelines for MATLAB and Simulink product clusters across Windows, Linux, and macOS, coordinating global handoffs across distributed teams through critical code freezes.',
+      'Architected a centralized release operations platform in Go, React, and SQL with application-level caching to replace manual pipeline tracking, eliminate redundant upstream API calls, and harden stability during peak freeze windows.',
+      'Engineered a unified developer productivity dashboard aggregating tasks across multiple internal services, resolving multi-service authentication challenges into a single operational control plane.',
     ],
-    stack: ['Go', 'React', 'SQL', 'Generative AI Agents', 'CI/CD', 'Bash'],
+    stack: ['Operational AI', 'AI Agents & Skills', 'Go', 'React', 'SQL', 'CI/CD', 'Bash'],
   },
   {
     id: 'mw-swe',
@@ -109,6 +109,23 @@ export const ROLES: RoleItem[] = [
 
 export const WORK_ITEMS: WorkItem[] = [
   {
+    id: 'agentic-workflows',
+    title: 'Operational AI & Agentic Release Workflows',
+    category: 'Operational AI · MathWorks',
+    year: '2024 – Present',
+    impact: '30–40% reduction in manual toil',
+    oneLiner:
+      'Production LLM agents, custom skills, and workflow plugins automating code generation, documentation sync, and release pipeline operations.',
+    summary:
+      'Embedded operational generative AI directly into daily MATLAB and Simulink release workflows by codifying team runbooks, conventions, and validation steps into versioned agent skills and plugins. Designed for repeatable, team-wide adoption across routine release engineering tasks rather than ad-hoc chat prompts.',
+    highlights: [
+      'Reduced repetitive manual release, code-generation, and documentation effort by 30–40% across active cycles',
+      'Packaged operational runbooks into modular, reusable agent skills and workflow plugins for daily engineering teams',
+      'Automated cross-repository documentation synchronization, release checks, and pipeline triage diagnostics',
+    ],
+    stack: ['Operational AI', 'Agentic Workflows', 'Custom Skills & Plugins', 'Python', 'CI/CD'],
+  },
+  {
     id: 'release-ops',
     title: 'MATLAB & Simulink Release Operations Platform',
     category: 'Release Infrastructure · MathWorks',
@@ -126,23 +143,6 @@ export const WORK_ITEMS: WorkItem[] = [
     stack: ['Go', 'React', 'SQL', 'CI/CD', 'Multi-Service Auth', 'Caching'],
   },
   {
-    id: 'agentic-workflows',
-    title: 'Agentic AI Workflows for Release Engineering',
-    category: 'Applied Generative AI · MathWorks',
-    year: '2024 – Present',
-    impact: '30–40% reduction in manual toil',
-    oneLiner:
-      'Modular LLM agents, reusable skills, and workflow plugins automating code generation, documentation sync, and pipeline triage.',
-    summary:
-      'Integrated generative AI directly into daily release engineering lifecycles by codifying team runbooks and conventions into versioned agent skills and plugins—moving beyond ad-hoc prompting into repeatable, team-wide operational automation.',
-    highlights: [
-      'Reduced repetitive manual engineering and documentation overhead by 30–40% across release cycles',
-      'Packaged operational runbooks into reusable custom skills and plugins for consistent daily adoption',
-      'Automated cross-repository documentation synchronization and routine pipeline diagnostics',
-    ],
-    stack: ['Generative AI', 'Agentic Workflows', 'Custom Skills & Plugins', 'Python', 'CI/CD'],
-  },
-  {
     id: 'edge-security-scale',
     title: 'Edge Bot Defense & High-Traffic Web Optimization',
     category: 'Full-Stack & Security · MathWorks',
@@ -151,7 +151,7 @@ export const WORK_ITEMS: WorkItem[] = [
     oneLiner:
       'Production security and performance engineering across File Exchange and MATLAB Answers (100k+ daily users).',
     summary:
-      'Led full-stack security, performance, and compliance initiatives across MathWorks customer-facing platforms—blocking automated abuse at the edge, optimizing high-traffic community pages, and accelerating internal product-group auditing.',
+      'Led full-stack security, performance, and compliance initiatives across MathWorks customer-facing platforms, blocking automated abuse at the edge, optimizing high-traffic community pages, and accelerating internal product-group auditing.',
     highlights: [
       'Integrated Cloudflare Turnstile in Ruby on Rails and Docker, cutting malicious automated traffic on File Exchange by 95%',
       'Cut load times by 40% on MATLAB Answers (100k+ daily users) and architected bidirectional thread branching',
@@ -178,6 +178,22 @@ export const WORK_ITEMS: WorkItem[] = [
     githubUrl: 'https://github.com/AnmolMittal98/AcreSignals',
   },
   {
+    id: 'rag-assistant',
+    title: 'Enterprise RAG & Knowledge Synthesis Pipeline',
+    category: 'Operational AI · Retrieval Systems',
+    year: '2025',
+    impact: 'Automated meeting & doc synthesis',
+    oneLiner:
+      'Retrieval-augmented generation pipeline indexing internal technical documentation and automating meeting synthesis across cloud infrastructure.',
+    summary:
+      'Architected a retrieval-augmented generation (RAG) assistant combining vector search over internal documentation with structured synthesis workflows for recurring engineering meetings across AWS and GCP.',
+    highlights: [
+      'Implemented vector-indexed retrieval returning grounded answers and structured action items from internal docs',
+      'Engineered repeatable cloud MLOps deployment patterns across AWS and GCP',
+    ],
+    stack: ['Python', 'RAG', 'Vector Databases', 'AWS', 'GCP'],
+  },
+  {
     id: 'data-ops',
     title: 'Cloud Data-Annotation & Automated QC Platform',
     category: 'Distributed Full-Stack · Indeed.com',
@@ -194,28 +210,18 @@ export const WORK_ITEMS: WorkItem[] = [
     ],
     stack: ['Java', 'Spring Boot', 'React', 'TypeScript', 'AWS', 'SQL', 'Flutter'],
   },
-  {
-    id: 'rag-assistant',
-    title: 'Enterprise RAG & Knowledge Synthesis Pipeline',
-    category: 'Applied AI · Retrieval Systems',
-    year: '2025',
-    impact: 'Automated meeting & doc synthesis',
-    oneLiner:
-      'Retrieval-augmented generation pipeline indexing internal technical documentation and automating meeting synthesis across cloud infrastructure.',
-    summary:
-      'Architected a retrieval-augmented generation (RAG) assistant combining vector search over internal documentation with structured synthesis workflows for recurring engineering meetings across AWS and GCP.',
-    highlights: [
-      'Implemented vector-indexed retrieval returning grounded answers and structured action items from internal docs',
-      'Engineered repeatable cloud MLOps deployment patterns across AWS and GCP',
-    ],
-    stack: ['Python', 'RAG', 'Vector Databases', 'AWS', 'GCP'],
-  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    label: 'Languages',
-    items: ['Go', 'Python', 'TypeScript', 'JavaScript', 'Java', 'Ruby', 'SQL', 'C++', 'Bash'],
+    label: 'Operational & Generative AI',
+    items: [
+      'Operational AI Automation',
+      'Agentic Workflows, Custom Skills & Plugins',
+      'Multi-Model LLM Engineering (Claude, Gemini, OpenAI Codex)',
+      'Structured Outputs & Eval Guardrails',
+      'RAG & Vector Search',
+    ],
   },
   {
     label: 'Release & Infrastructure',
@@ -230,18 +236,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    label: 'Full-Stack & Data',
-    items: ['React', 'FastAPI', 'Spring Boot', 'Ruby on Rails', 'Node.js', 'PostgreSQL', 'MySQL', 'Redis'],
+    label: 'Languages',
+    items: ['Go', 'Python', 'TypeScript', 'JavaScript', 'Java', 'Ruby', 'SQL', 'C++', 'Bash'],
   },
   {
-    label: 'Generative & Applied AI',
-    items: [
-      'Agentic Workflows & Custom Skills',
-      'Multi-Model LLM Engineering (Claude, Gemini, OpenAI Codex)',
-      'Structured Outputs & Eval Guardrails',
-      'RAG & Vector Search',
-      'Developer Productivity Tooling',
-    ],
+    label: 'Full-Stack & Data',
+    items: ['React', 'FastAPI', 'Spring Boot', 'Ruby on Rails', 'Node.js', 'PostgreSQL', 'MySQL', 'Redis'],
   },
 ];
 

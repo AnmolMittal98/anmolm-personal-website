@@ -140,7 +140,7 @@ export default function App() {
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <h2 className="text-xl font-semibold tracking-tight text-slate-950">Experience</h2>
             <span className="text-xs text-slate-500">
-              Release Engineering · Full-Stack Platforms · Applied AI
+              Release Engineering · Operational AI · Full-Stack Platforms
             </span>
           </div>
 
